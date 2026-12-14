@@ -1,0 +1,94 @@
+retrieved_utc,database,query_id,topic,query,status,total_hits_reported,records_retrieved,raw_file
+2026-12-12T03:17:10+00:00,crossref,0,omission,corporate disclosure omission,ok,350998,25,raw/crossref_00.json
+2026-12-12T03:17:10+00:00,openalex,0,omission,corporate disclosure omission,ok,41345,25,raw/openalex_00.json
+2026-12-12T03:17:10+00:00,semantic_scholar,0,omission,corporate disclosure omission,ok,39864,25,raw/semantic_scholar_00.json
+2026-12-12T03:17:10+00:00,crossref,1,omission,omitted information financial disclosure firms,ok,3498090,25,raw/crossref_01.json
+2026-12-12T03:17:10+00:00,openalex,1,omission,omitted information financial disclosure firms,ok,79138,25,raw/openalex_01.json
+2026-12-12T03:17:10+00:00,semantic_scholar,1,omission,omitted information financial disclosure firms,ok,7277,25,raw/semantic_scholar_01.json
+2026-12-12T03:17:10+00:00,crossref,2,silence,strategic silence corporate disclosure,ok,659314,25,raw/crossref_02.json
+2026-12-12T03:17:10+00:00,openalex,2,silence,strategic silence corporate disclosure,ok,17514,25,raw/openalex_02.json
+2026-12-12T03:50:35+00:00,semantic_scholar,2,silence,strategic silence corporate disclosure,ok,3207,25,raw/semantic_scholar_02.json
+2026-12-12T03:17:10+00:00,crossref,3,silence,firms stop disclosing information,ok,2948113,25,raw/crossref_03.json
+2026-12-12T03:17:10+00:00,openalex,3,silence,firms stop disclosing information,ok,156372,25,raw/openalex_03.json
+2026-12-12T03:17:10+00:00,semantic_scholar,3,silence,firms stop disclosing information,ok,8320,25,raw/semantic_scholar_03.json
+2026-12-12T03:17:10+00:00,crossref,4,withdrawal,stopping quarterly earnings guidance,ok,949173,25,raw/crossref_04.json
+2026-12-12T03:17:10+00:00,openalex,4,withdrawal,stopping quarterly earnings guidance,ok,3020,25,raw/openalex_04.json
+2026-12-12T03:17:10+00:00,semantic_scholar,4,withdrawal,stopping quarterly earnings guidance,ok,127,25,raw/semantic_scholar_04.json
+2026-12-12T03:17:10+00:00,crossref,5,withdrawal,disclosure withdrawal discontinue voluntary disclosure,ok,151712,25,raw/crossref_05.json
+2026-12-12T03:17:10+00:00,openalex,5,withdrawal,disclosure withdrawal discontinue voluntary disclosure,ok,10411,25,raw/openalex_05.json
+2026-12-12T03:51:46+00:00,semantic_scholar,5,withdrawal,disclosure withdrawal discontinue voluntary disclosure,error:none,0,0,raw/semantic_scholar_05.json
+2026-12-12T03:17:10+00:00,crossref,6,theory,voluntary disclosure theory discretionary disclosure,ok,2107481,25,raw/crossref_06.json
+2026-12-12T03:17:10+00:00,openalex,6,theory,voluntary disclosure theory discretionary disclosure,ok,34365,25,raw/openalex_06.json
+2026-12-12T03:52:00+00:00,semantic_scholar,6,theory,voluntary disclosure theory discretionary disclosure,ok,1915,25,raw/semantic_scholar_06.json
+2026-12-12T03:17:10+00:00,crossref,7,theory,information asymmetry corporate disclosure cost of capital,ok,3887456,25,raw/crossref_07.json
+2026-12-12T03:17:10+00:00,openalex,7,theory,information asymmetry corporate disclosure cost of capital,ok,74155,25,raw/openalex_07.json
+2026-12-12T03:53:11+00:00,semantic_scholar,7,theory,information asymmetry corporate disclosure cost of capital,error:none,0,0,raw/semantic_scholar_07.json
+2026-12-12T03:17:10+00:00,crossref,8,quality,financial reporting transparency disclosure quality,ok,2325298,25,raw/crossref_08.json
+2026-12-12T03:17:10+00:00,openalex,8,quality,financial reporting transparency disclosure quality,ok,277522,25,raw/openalex_08.json
+2026-12-12T03:17:10+00:00,semantic_scholar,8,quality,financial reporting transparency disclosure quality,ok,14487,25,raw/semantic_scholar_08.json
+2026-12-12T03:17:10+00:00,crossref,9,selective,selective disclosure regulation fair disclosure,ok,1199227,25,raw/crossref_09.json
+2026-12-12T03:17:10+00:00,openalex,9,selective,selective disclosure regulation fair disclosure,ok,65474,25,raw/openalex_09.json
+2026-12-12T03:54:21+00:00,semantic_scholar,9,selective,selective disclosure regulation fair disclosure,error:none,0,0,raw/semantic_scholar_09.json
+2026-12-12T03:17:10+00:00,crossref,10,text_change,changes in annual report text 10-K similarity returns,ok,10366964,25,raw/crossref_10.json
+2026-12-12T03:17:10+00:00,openalex,10,text_change,changes in annual report text 10-K similarity returns,ok,92343,25,raw/openalex_10.json
+2026-12-12T03:55:31+00:00,semantic_scholar,10,text_change,changes in annual report text 10-K similarity returns,error:none,0,0,raw/semantic_scholar_10.json
+2026-12-12T03:17:10+00:00,crossref,11,text_change,year-over-year MD&A modifications,ok,1449486,25,raw/crossref_11.json
+2026-12-12T03:17:10+00:00,openalex,11,text_change,year-over-year MD&A modifications,ok,489260,25,raw/openalex_11.json
+2026-12-12T03:56:41+00:00,semantic_scholar,11,text_change,year-over-year MD&A modifications,error:none,0,0,raw/semantic_scholar_11.json
+2026-12-12T03:17:10+00:00,crossref,12,textual,textual analysis annual reports 10-K,ok,15104406,25,raw/crossref_12.json
+2026-12-12T03:17:10+00:00,openalex,12,textual,textual analysis annual reports 10-K,ok,246703,25,raw/openalex_12.json
+2026-12-12T03:57:52+00:00,semantic_scholar,12,textual,textual analysis annual reports 10-K,error:none,0,0,raw/semantic_scholar_12.json
+2026-12-12T03:17:10+00:00,crossref,13,textual,text as data finance accounting survey,ok,4712206,25,raw/crossref_13.json
+2026-12-12T03:17:10+00:00,openalex,13,textual,text as data finance accounting survey,ok,455297,25,raw/openalex_13.json
+2026-12-12T03:59:02+00:00,semantic_scholar,13,textual,text as data finance accounting survey,error:none,0,0,raw/semantic_scholar_13.json
+2026-12-12T03:17:10+00:00,crossref,14,risk_factors,risk factor disclosures 10-K informativeness,ok,8768657,25,raw/crossref_14.json
+2026-12-12T03:17:10+00:00,openalex,14,risk_factors,risk factor disclosures 10-K informativeness,ok,110234,25,raw/openalex_14.json
+2026-12-12T04:00:13+00:00,semantic_scholar,14,risk_factors,risk factor disclosures 10-K informativeness,error:none,0,0,raw/semantic_scholar_14.json
+2026-12-12T03:17:10+00:00,crossref,15,risk_factors,risk factor disclosure changes boilerplate,ok,3335491,25,raw/crossref_15.json
+2026-12-12T03:17:10+00:00,openalex,15,risk_factors,risk factor disclosure changes boilerplate,ok,5065,25,raw/openalex_15.json
+2026-12-12T04:01:24+00:00,semantic_scholar,15,risk_factors,risk factor disclosure changes boilerplate,error:none,0,0,raw/semantic_scholar_15.json
+2026-12-12T03:17:10+00:00,crossref,16,semantic_change,semantic change detection document versions,ok,2897477,25,raw/crossref_16.json
+2026-12-12T03:17:10+00:00,openalex,16,semantic_change,semantic change detection document versions,ok,186244,25,raw/openalex_16.json
+2026-12-12T04:02:35+00:00,semantic_scholar,16,semantic_change,semantic change detection document versions,error:none,0,0,raw/semantic_scholar_16.json
+2026-12-12T03:17:10+00:00,crossref,17,semantic_change,sentence embeddings semantic textual similarity,ok,325263,25,raw/crossref_17.json
+2026-12-12T03:17:10+00:00,openalex,17,semantic_change,sentence embeddings semantic textual similarity,ok,102122,25,raw/openalex_17.json
+2026-12-12T04:03:46+00:00,semantic_scholar,17,semantic_change,sentence embeddings semantic textual similarity,error:none,0,0,raw/semantic_scholar_17.json
+2026-12-12T03:17:10+00:00,crossref,18,missing,missing XBRL financial data quality,ok,5211782,25,raw/crossref_18.json
+2026-12-12T03:17:10+00:00,openalex,18,missing,missing XBRL financial data quality,ok,1371,25,raw/openalex_18.json
+2026-12-12T04:04:25+00:00,semantic_scholar,18,missing,missing XBRL financial data quality,ok,1036,25,raw/semantic_scholar_18.json
+2026-12-12T03:17:10+00:00,crossref,19,anomaly,disclosure anomaly detection financial reports machine learning,ok,6528762,25,raw/crossref_19.json
+2026-12-12T03:17:10+00:00,openalex,19,anomaly,disclosure anomaly detection financial reports machine learning,ok,20925,25,raw/openalex_19.json
+2026-12-12T04:05:36+00:00,semantic_scholar,19,anomaly,disclosure anomaly detection financial reports machine learning,error:none,0,0,raw/semantic_scholar_19.json
+2026-12-12T03:17:10+00:00,crossref,20,distress,financial distress prediction textual disclosure,ok,1515357,25,raw/crossref_20.json
+2026-12-12T03:17:10+00:00,openalex,20,distress,financial distress prediction textual disclosure,ok,4197,25,raw/openalex_20.json
+2026-12-12T04:06:47+00:00,semantic_scholar,20,distress,financial distress prediction textual disclosure,error:none,0,0,raw/semantic_scholar_20.json
+2026-12-12T03:17:10+00:00,crossref,21,distress,bank failure prediction,ok,1783082,25,raw/crossref_21.json
+2026-12-12T03:17:10+00:00,openalex,21,distress,bank failure prediction,ok,402984,25,raw/openalex_21.json
+2026-12-12T04:07:57+00:00,semantic_scholar,21,distress,bank failure prediction,error:none,0,0,raw/semantic_scholar_21.json
+2026-12-12T03:17:10+00:00,crossref,22,distress,bankruptcy prediction accounting ratios market,ok,1617769,25,raw/crossref_22.json
+2026-12-12T03:17:10+00:00,openalex,22,distress,bankruptcy prediction accounting ratios market,ok,49670,25,raw/openalex_22.json
+2026-12-12T04:09:08+00:00,semantic_scholar,22,distress,bankruptcy prediction accounting ratios market,error:none,0,0,raw/semantic_scholar_22.json
+2026-12-12T03:17:10+00:00,crossref,23,fin_nlp,FinBERT financial sentiment language model,ok,5126825,25,raw/crossref_23.json
+2026-12-12T03:17:10+00:00,openalex,23,fin_nlp,FinBERT financial sentiment language model,ok,3588,25,raw/openalex_23.json
+2026-12-12T04:10:18+00:00,semantic_scholar,23,fin_nlp,FinBERT financial sentiment language model,error:none,0,0,raw/semantic_scholar_23.json
+2026-12-12T03:17:10+00:00,crossref,24,fin_nlp,financial natural language processing large language models annual reports,ok,8449027,25,raw/crossref_24.json
+2026-12-12T03:17:10+00:00,openalex,24,fin_nlp,financial natural language processing large language models annual reports,ok,553587,25,raw/openalex_24.json
+2026-12-12T04:11:28+00:00,semantic_scholar,24,fin_nlp,financial natural language processing large language models annual reports,error:none,0,0,raw/semantic_scholar_24.json
+2026-12-12T03:17:10+00:00,crossref,25,peer,peer firms disclosure comparison industry benchmark text,ok,2855059,25,raw/crossref_25.json
+2026-12-12T03:17:10+00:00,openalex,25,peer,peer firms disclosure comparison industry benchmark text,ok,14743,25,raw/openalex_25.json
+2026-12-12T03:17:10+00:00,semantic_scholar,25,peer,peer firms disclosure comparison industry benchmark text,ok,136,25,raw/semantic_scholar_25.json
+2026-12-12T03:17:10+00:00,crossref,26,omission_nlp,omission detection natural language inference,ok,4041431,25,raw/crossref_26.json
+2026-12-12T03:17:10+00:00,openalex,26,omission_nlp,omission detection natural language inference,ok,26721,25,raw/openalex_26.json
+2026-12-12T04:12:38+00:00,semantic_scholar,26,omission_nlp,omission detection natural language inference,error:none,0,0,raw/semantic_scholar_26.json
+2026-12-12T03:17:10+00:00,crossref,27,omission_nlp,detecting missing information in text language models,ok,5667453,25,raw/crossref_27.json
+2026-12-12T03:17:10+00:00,openalex,27,omission_nlp,detecting missing information in text language models,ok,425275,25,raw/openalex_27.json
+2026-12-12T04:13:49+00:00,semantic_scholar,27,omission_nlp,detecting missing information in text language models,error:none,0,0,raw/semantic_scholar_27.json
+2026-12-12T03:17:10+00:00,crossref,28,readability,annual report readability earnings persistence,ok,2926338,25,raw/crossref_28.json
+2026-12-12T03:17:10+00:00,openalex,28,readability,annual report readability earnings persistence,ok,4510,25,raw/openalex_28.json
+2026-12-12T04:15:01+00:00,semantic_scholar,28,readability,annual report readability earnings persistence,error:none,0,0,raw/semantic_scholar_28.json
+2026-12-12T03:17:10+00:00,crossref,29,bank_disclosure,bank risk disclosure annual reports,ok,4650339,25,raw/crossref_29.json
+2026-12-12T03:17:10+00:00,openalex,29,bank_disclosure,bank risk disclosure annual reports,ok,232701,25,raw/openalex_29.json
+2026-12-12T04:16:12+00:00,semantic_scholar,29,bank_disclosure,bank risk disclosure annual reports,error:none,0,0,raw/semantic_scholar_29.json
+2026-12-12T03:17:10+00:00,crossref,30,svb,Silicon Valley Bank failure 2023,ok,12361742,25,raw/crossref_30.json
+2026-12-12T03:17:10+00:00,openalex,30,svb,Silicon Valley Bank failure 2023,ok,6690,25,raw/openalex_30.json
+2026-12-12T04:17:23+00:00,semantic_scholar,30,svb,Silicon Valley Bank failure 2023,error:none,0,0,raw/semantic_scholar_30.json

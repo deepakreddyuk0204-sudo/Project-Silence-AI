@@ -1,0 +1,242 @@
+{
+ "summary": {
+  "outcome": "y1_alt_concepts",
+  "mode": "final",
+  "version": "v3",
+  "split_rule": "filing-date cutoffs 2021-01-01 / 2023-01-01 with label maturity",
+  "n": {
+   "train": 1542,
+   "val": 346,
+   "test": 961
+  },
+  "n_firms": 550,
+  "observed_outcome_rows_excluded_by_split_rule": 695,
+  "association_sample_n": 3544,
+  "positives": {
+   "train": 50,
+   "val": 4,
+   "test": 68
+  },
+  "csi_population_rows": 4153,
+  "csi_reference_rows": 2074,
+  "csi_abstained_share": 0.0
+ },
+ "csi": {
+  "equal": {
+   "components": [
+    "xbrl_idiosyncratic_drop_rate",
+    "xbrl_persistent_drop_rate",
+    "xbrl_peer_deviation"
+   ],
+   "weights": {
+    "xbrl_idiosyncratic_drop_rate": 0.3333333333333333,
+    "xbrl_persistent_drop_rate": 0.3333333333333333,
+    "xbrl_peer_deviation": 0.3333333333333333
+   },
+   "weight_method": "equal",
+   "ties": "mid",
+   "min_coverage": 0.5,
+   "train_quantiles": {
+    "xbrl_idiosyncratic_drop_rate": [
+     0.0281,
+     0.06538,
+     0.1278
+    ],
+    "xbrl_persistent_drop_rate": [
+     0.02355,
+     0.05766,
+     0.11587
+    ],
+    "xbrl_peer_deviation": [
+     0.0,
+     0.00152,
+     0.06377
+    ]
+   }
+  },
+  "pca": {
+   "components": [
+    "xbrl_idiosyncratic_drop_rate",
+    "xbrl_persistent_drop_rate",
+    "xbrl_peer_deviation"
+   ],
+   "weights": {
+    "xbrl_idiosyncratic_drop_rate": 0.4249,
+    "xbrl_persistent_drop_rate": 0.1524,
+    "xbrl_peer_deviation": 0.4227
+   },
+   "weight_method": "pca",
+   "ties": "mid",
+   "min_coverage": 0.5,
+   "train_quantiles": {
+    "xbrl_idiosyncratic_drop_rate": [
+     0.0281,
+     0.06538,
+     0.1278
+    ],
+    "xbrl_persistent_drop_rate": [
+     0.02355,
+     0.05766,
+     0.11587
+    ],
+    "xbrl_peer_deviation": [
+     0.0,
+     0.00152,
+     0.06377
+    ]
+   }
+  },
+  "nonneg_logit": {
+   "components": [
+    "xbrl_idiosyncratic_drop_rate",
+    "xbrl_persistent_drop_rate",
+    "xbrl_peer_deviation"
+   ],
+   "weights": {
+    "xbrl_idiosyncratic_drop_rate": 0.2905,
+    "xbrl_persistent_drop_rate": 0.6562,
+    "xbrl_peer_deviation": 0.0533
+   },
+   "weight_method": "nonneg_logit",
+   "ties": "mid",
+   "min_coverage": 0.5,
+   "train_quantiles": {
+    "xbrl_idiosyncratic_drop_rate": [
+     0.0281,
+     0.06538,
+     0.1278
+    ],
+    "xbrl_persistent_drop_rate": [
+     0.02355,
+     0.05766,
+     0.11587
+    ],
+    "xbrl_peer_deviation": [
+     0.0,
+     0.00152,
+     0.06377
+    ]
+   }
+  }
+ },
+ "H4_primary": {
+  "auc_diff": -0.0023219814241484116,
+  "ci_low": -0.009337219129821356,
+  "ci_high": 0.004430782790064889,
+  "p_value": 0.496,
+  "n_boot_effective": 2000
+ },
+ "H4_sensitivity": {
+  "B_controls_csi_pca": {
+   "auc_diff": 0.000856333574863366,
+   "ci_low": -0.0042783533260633165,
+   "ci_high": 0.0062103401220403535,
+   "p_value": 0.748,
+   "n_boot_effective": 2000
+  },
+  "B_controls_csi_nnlogit": {
+   "auc_diff": 0.002074962123707391,
+   "ci_low": -0.009333728714755535,
+   "ci_high": 0.013791594320677268,
+   "p_value": 0.737,
+   "n_boot_effective": 2000
+  },
+  "B_controls_csi_left_ecdf": {
+   "auc_diff": 0.0014491798959225255,
+   "ci_low": -0.002648561699061061,
+   "ci_high": 0.0058618196286577585,
+   "p_value": 0.512,
+   "n_boot_effective": 2000
+  },
+  "C_controls_components": {
+   "auc_diff": -0.0011198208286672395,
+   "ci_low": -0.017577429129202148,
+   "ci_high": 0.016797806409307208,
+   "p_value": 0.871,
+   "n_boot_effective": 2000
+  },
+  "fixedC1_B_vs_A": {
+   "auc_diff": -0.00024701930044124243,
+   "ci_low": -0.009206183399619183,
+   "ci_high": 0.008853146975591985,
+   "p_value": 0.963,
+   "n_boot_effective": 2000
+  },
+  "MLP_components_vs_MLP_controls": {
+   "auc_diff": -0.013569593570911143,
+   "ci_low": -0.05863948278011739,
+   "ci_high": 0.029192878888529904,
+   "p_value": 0.564,
+   "n_boot_effective": 2000
+  },
+  "filing_lag_controls_B_vs_A": {
+   "auc_diff": 0.0004775706475198538,
+   "ci_low": -0.004344799742733133,
+   "ci_high": 0.005432861625395918,
+   "p_value": 0.82,
+   "n_boot_effective": 2000
+  }
+ },
+ "H4_robustness_deposits_ge_1bn": {
+  "auc_diff": -0.0027639579878384612,
+  "ci_low": -0.013673079390110717,
+  "ci_high": 0.007679817405685667,
+  "p_value": 0.634,
+  "n_boot_effective": 2000,
+  "n": 849,
+  "n_pos": 45
+ },
+ "H1_primary": {
+  "coef_per_train_sd": 0.04503676819914174,
+  "se_clustered": 0.1007830712514952,
+  "p_value": 0.6549700925961659,
+  "odds_ratio_per_train_sd": 1.0460663211764494,
+  "or_ci95": [
+   0.8585605668997044,
+   1.274522486224853
+  ],
+  "n": 3544,
+  "n_firms": 554,
+  "pseudo_r2": 0.3058701550983639
+ },
+ "H1_robustness_deposits_ge_1bn": {
+  "odds_ratio_per_train_sd": 1.0327798580510197,
+  "p_value": 0.8185994587416916,
+  "n": 2739
+ },
+ "H5_primary": {
+  "persistence_definition": "xbrl_persistent_drop_rate",
+  "coef_persistent": 0.0014087408456722322,
+  "p_persistent": 0.9848382179934148,
+  "coef_new_idiosyncratic": -0.042278298467648516,
+  "p_new_idiosyncratic": 0.6115440776617034,
+  "diff_persistent_minus_new": 0.04368703931332075,
+  "p_value_diff": 0.7145468769174699,
+  "scale_note": "coefficients are log-odds per TRAINING SD of each exposure (SD on observed values)",
+  "coef_persistent_per_pp": 0.00037610595138176537,
+  "coef_new_per_pp": -0.010861659947935379,
+  "train_sd_persistent": 0.03745595730396442,
+  "train_sd_new": 0.038924343673348856,
+  "n": 3368
+ },
+ "H5_sensitivity_v1_raw_persistence": {
+  "persistence_definition": "xbrl_persistent_drop_rate_raw",
+  "coef_persistent": -0.1194860574562458,
+  "p_persistent": 0.09177744626168204,
+  "coef_new_idiosyncratic": -0.02536802528729884,
+  "p_new_idiosyncratic": 0.7589549944988858,
+  "diff_persistent_minus_new": -0.09411803216894696,
+  "p_value_diff": 0.41364691157277533,
+  "scale_note": "coefficients are log-odds per TRAINING SD of each exposure (SD on observed values)",
+  "coef_persistent_per_pp": -0.028583891129639303,
+  "coef_new_per_pp": -0.006517264748298915,
+  "train_sd_persistent": 0.041801886564124195,
+  "train_sd_new": 0.038924343673348856,
+  "n": 3368
+ },
+ "holm_adjusted_p": {
+  "H4": 1.0,
+  "H1": 1.0,
+  "H5": 1.0
+ }
+}

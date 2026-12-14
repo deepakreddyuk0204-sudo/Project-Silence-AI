@@ -1,0 +1,274 @@
+% SILENCE AI working paper — Overleaf-compatible (pdflatex + bibtex). Not compiled locally (no TeX installed).
+% All numbers in tables are generated from result files by scripts/make_paper_tables.py.
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,hyperref,xcolor}
+\usepackage[round,authoryear]{natbib}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\graphicspath{{figures/}}
+
+\title{What Do Banks Stop Saying? An Explainable Framework for Detecting Disclosure Omissions in 10-K Filings and a Pre-Registered Test of Their Predictive Value\\[0.5em]
+\large Working paper (preliminary; not peer reviewed)}
+\author{Deepak Reddy\thanks{Independent researcher. This project is not affiliated with or endorsed by any university. AI assistance is described in the Acknowledgement.}}
+\date{Draft of 14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Most computational disclosure research measures what companies say. We study what they stop saying.
+We build SILENCE AI, an explainable system that compares each annual report (Form 10-K) of a US banking
+organisation with the previous year's report and classifies what happened to every previously disclosed
+Risk Factors unit (unchanged, rephrased, relocated, reduced in detail, potential omission, explained by an
+industry-wide change, insufficient evidence, or extraction failure), and that measures numerical omissions
+as discontinued XBRL concepts adjusted for renamed concepts and industry-wide reporting waves. The
+components are combined into an interpretable Corporate Silence Index (CSI). Using 105 10-Ks of nine large
+banking organisations and XBRL data for 674 bank registrants (3{,}837 eligible firm-years, FY2015--2024),
+we test pre-registered hypotheses that unusual omissions predict next-year losses or failures beyond
+financial ratios. After two rounds of independent review that corrected implementation errors, none of
+the confirmatory hypotheses is supported: firm-specific XBRL omissions are not associated with adverse
+outcomes (odds ratio per standard deviation 1.05, 95\% CI 0.86--1.29) and the CSI adds no out-of-sample
+predictive value (test ROC-AUC difference 0.002, 95\% CI $-$0.008 to 0.012). A retrospective case study of
+SVB Financial Group finds no distinctive omission signal before its 2023 failure. Detection accuracy
+against human judgement has not yet been measured; we release a frozen, blind annotation sample for that
+purpose. The contribution is a transparent framework and an honest negative result.
+\end{abstract}
+
+\noindent\textbf{Keywords:} corporate disclosure; omission; textual analysis; XBRL; risk factors; banking; explainable AI; negative results.
+
+\section{Introduction}
+Financial-text research has shown that changes in what firms write are informative. Year-over-year
+modification of MD\&A text tracks economic change \citep{brown2011}, firms that substantively change
+their 10-K language subsequently underperform \citep{cohen2020}, and individual risk factors that are
+added or removed are priced by option markets \citep{lyle2023}. The theory of voluntary disclosure
+suggests why silence may matter: if disclosure were costless and verifiable, non-disclosure would be read
+as bad news \citep{grossman1981,milgrom1981}; with disclosure costs or uncertainty about whether managers
+are informed, withholding is an equilibrium and silence becomes a noisy signal \citep{verrecchia1983,dye1985,jung1988}.
+Empirically, firms that stop issuing earnings guidance tend to be poorer performers \citep{chen2011,houston2010}
+and managers appear to delay bad news \citep{kothari2009}.
+
+This paper asks whether these ideas can be operationalised for mandatory annual reports of banks:
+\emph{Can AI identify meaningful omissions in corporate financial disclosures, and do these omissions
+provide incremental predictive value for future financial risk beyond conventional financial
+indicators?} Answering requires separating genuine absence from benign look-alikes: rephrasing,
+relocation to another section, renamed metrics, regulatory and accounting-standard changes, and failures
+of document parsing. It also requires a design that cannot use future information.
+
+We make four contributions. First, an explainable and abstaining classification of what happened to each
+previously disclosed Risk Factors unit, which searches the entire later filing before declaring an
+omission and keeps extraction failures out of the omission class. Second, a numerical omission measure
+based on discontinued XBRL concepts, adjusted for renames (value continuity plus name similarity) and for
+industry-wide waves visible in peers' prior filings. Third, a pre-registered, chronologically split test of
+incremental predictive value, reported with all corrections made after review. Fourth, released tooling,
+a data provenance registry and a frozen annotation design. We do not claim to be the first to detect
+omissions: \citet{masson2020} introduced omitted-risk-factor detection with neural methods, and
+\citet{lyle2023} and \citet{beatty2019} measure removed or discontinued risk factors.
+
+\section{Theoretical foundations}
+Information asymmetry \citep{akerlof1970} motivates disclosure; reviews document its capital-market
+consequences \citep{healy2001,beyer2010,leuz2016}. Signalling \citep{spence1973} and agency
+\citep{jensen1976} perspectives explain why managers' disclosure choices may be informative and why they
+may be self-serving. The incomplete revelation hypothesis \citep{bloomfield2002} predicts that
+information which is costly to extract is under-reflected in prices---an argument for automating the
+detection of removed text. Mandatory Item~1A risk disclosure is legally required but discretionary in
+content; courts and regulators shape its form \citep{boilerplate2020}, and litigation risk drives updating
+\citep{nelson2016}. Hence removals can be deliberate, but they can also follow events ending (e.g.\ the
+cessation of USD LIBOR) or rule changes. An omission is therefore treated throughout as an investigative
+signal, never as evidence of misconduct.
+
+\section{Related work and research gap}
+Textual analysis of 10-Ks is surveyed by \citet{loughran2016} and \citet{bochkay2023}; methods for text as
+data by \citet{gentzkow2019}. Risk-factor disclosures are informative about risk \citep{campbell2014,kravet2013},
+more so when specific \citep{hope2016}; their prominence predicts adverse outcomes \citep{prominence2026}.
+Firms that stop disclosing previously reported quantitative items have identifiable characteristics
+\citep{withholding2012}; conference-call non-answers measure refusal to disclose \citep{gow2021}. For
+banks, text-based emerging-risk measures predicted failures before 2008 \citep{hanley2019} and negative
+annual-report sentiment proxies distress \citep{gandhi2019}; ratio-based failure models remain standard
+\citep{cole2012,tam1992,bankfailreview2024}. The gap addressed here (Section~\ref{sec:gap}) is the
+combination of (i) separating omissions from benign look-alikes with abstention, (ii) an adjusted XBRL
+discontinuation measure, and (iii) a pre-registered test of incremental predictive value with reported
+negative results. Originality of (ii) is unverified because Google Scholar and SSRN were not searched
+systematically.\label{sec:gap}
+
+\section{Research questions and hypotheses}
+H1: unusual (peer-adjusted) omissions are associated with subsequent adverse outcomes. H2: semantic
+omission detection outperforms keyword detection. H3: peer adjustment reduces false positives. H4: a CSI
+adds incremental out-of-sample predictive value beyond financial ratios. H5: persistent omissions are
+stronger predictors than new ones. H6: context-aware classification reduces false positives from legitimate
+reporting changes. H7: combining text and numbers improves detection. H1, H4 and H5 are confirmatory (Holm
+correction); H2, H3 and H6 require human labels; H7 is not testable with unit-level labels.
+
+\section{Data and provenance}
+All data come from official sources: the SEC EDGAR submissions API, filing indexes, archives and XBRL
+company-facts and frames APIs, and the FDIC BankFind Suite API. Every downloaded file is recorded with URL,
+retrieval time and SHA-256. Table~\ref{tab:coverage} summarises coverage. The pilot comprises nine SEC
+registrants (JPMorgan Chase, Bank of America, Citigroup, Wells Fargo, Goldman Sachs, Morgan Stanley,
+U.S.\ Bancorp, PNC and SVB Financial Group); First Republic Bank filed with the FDIC and is excluded. The
+pilot was chosen with knowledge of SVB's failure and is used descriptively. The panel contains bank
+registrants (SIC 6021/6022/6035/6036, plus the two investment banks in the pilot) that reported deposits in
+XBRL; a firm-year is eligible if its own 10-K reports deposits and a prior-year 10-K exists.
+
+\begin{table}[ht]\centering\small
+\caption{Data coverage (generated from project outputs).}\label{tab:coverage}
+\input{tables/coverage.tex}
+\end{table}
+
+\section{Method}
+\subsection{Document processing}
+HTML filings are parsed into ordered blocks; hidden inline-XBRL headers and scripts are removed, table rows
+are flagged, and paragraphs split across page breaks are merged. The Risk Factors section is located by
+documented rules (including run-in headings and Exhibit~13 annual reports incorporated by reference) and
+was found in all 105 filings; boundary spot-checks are released.
+
+\subsection{Semantic Omission Detector}
+For each sentence $s$ of an earlier unit $u$, we compute its best cosine similarity to every narrative
+sentence of the whole later filing, using a frozen, pretrained Sentence-Transformer
+\citep{reimers2019,wang2020minilm}, together with Jaccard, TF-IDF and BM25 \citep{robertson2009}
+baselines. With character weights $w_s$, the retained share is
+$r(u)=\sum_s w_s\mathbb{1}[\cos^*(s)\ge 0.80]/\sum_s w_s$ and the mean best similarity is
+$m(u)=\sum_s w_s\cos^*(s)/\sum_s w_s$. Units with $r\ge0.80$ are unchanged, rephrased or---if most retained
+text has no retained match inside the later Risk Factors---relocated; $0.30\le r<0.80$ is reduced detail;
+$r<0.30$ with $m<0.62$ is a potential omission, $0.62\le m\le0.68$ abstains. A potential omission is
+re-labelled as industry-wide if at least two other banks, represented by their latest comparison filed in
+the preceding 365 days, had similar text and at least half of them dropped it. Extraction failures can
+never become omissions. Thresholds were frozen before evaluation and may be re-tuned only on the human
+development split.
+
+\subsection{XBRL omissions}
+For filing $t$ let $C_t$ be the set of \texttt{us-gaap} concepts with facts carrying its accession number.
+Dropped concepts $C_{t-1}\setminus C_t$ are classified as renamed (a new concept reports the same USD value,
+within 0.5\%, for the identical period, with concept-name token similarity $\ge 0.60$), peer-common (at least
+three peers' latest prior transitions reported the concept and at least half dropped it) or idiosyncratic.
+The idiosyncratic drop rate $\xi_t$ is the share of $C_{t-1}$ dropped idiosyncratically; persistence is the
+share of $C_{t-2}$ dropped idiosyncratically at $t-1$ and still absent at $t$.
+
+\subsection{Corporate Silence Index}
+Each raw component $k$ is mapped to its training-period empirical CDF, $x_k=\hat F_k(\text{raw}_k)$, and
+\begin{equation}
+\mathrm{CSI}_{i,t}=100\,\frac{\sum_{k\in A}w_k\,x_{k,i,t}}{\sum_{k\in A}w_k},\qquad w_k\ge0,\ \textstyle\sum_k w_k=1,
+\end{equation}
+over available components $A$; coverage $\sum_{k\in A}w_k$ is reported and the index is withheld below 0.5.
+Equal weights are primary; PCA and non-negative logistic weights are sensitivities.
+
+\subsection{Outcomes, splits and models}
+The primary outcome (Y1) is a net loss (\texttt{NetIncomeLoss}) in the next fiscal year's 10-K, or an FDIC
+failure of a subsidiary bank before the next 10-K (within 15 months). The secondary outcome (Y2) is a cut of
+at least 25\% in declared dividends per share, measured against the split-adjusted prior-year value
+re-reported in the next filing. Splits use filing dates with label maturity: training filings and labels
+before 1 January 2021; validation filings in 2021--2022 with labels observed before 2023; test filings from
+1 January 2023 (fiscal years up to 2024). All transformations are fitted on training data. Controls are
+log assets, equity/assets, ROA, loans/deposits, a prior-loss indicator, asset growth and a filing-history
+indicator. We estimate firm-clustered logits with year fixed effects (H1, H5) and compare L2-regularised
+logits with and without the CSI on the test period using a firm-clustered paired bootstrap (H4), alongside
+gradient boosting and a small PyTorch multilayer perceptron trained from random initialisation.
+
+\section{Results}
+\subsection{Detection outputs (unvalidated)}
+Across 13{,}218 unit comparisons in 96 consecutive pilot filing pairs, the detector labels 8{,}052 units
+unchanged, 3{,}574 rephrased, 1{,}254 reduced in detail, 63 relocated, 116 potential omissions, 7 industry-wide
+(for example LIBOR-cessation risk factors removed in 2023), and abstains on 152. These are model outputs,
+not validated labels. In a semi-synthetic benchmark that mechanically deletes or moves real paragraphs
+(Table~\ref{tab:semi}), lexical methods recover deleted text far better than the semantic detector at its
+frozen thresholds, whose conservatism reflects the redundancy of bank risk boilerplate; the benchmark does
+not test robustness to genuine rephrasing.
+
+\begin{table}[ht]\centering\small
+\caption{Semi-synthetic benchmark (exploratory; real paragraphs mechanically deleted or moved).}\label{tab:semi}
+\input{tables/semisynthetic.tex}
+\end{table}
+
+\subsection{Confirmatory tests}
+Table~\ref{tab:hyp} reports the confirmatory tests and Table~\ref{tab:models} the test-period model
+comparison. None of H1, H4 and H5 is supported. The results are robust to restricting to banks with
+deposits above USD~1 billion, to alternative CSI weights and tie handling, to fixed regularisation, to
+filing-lag controls and to an alternative net-income definition. The corrected secondary outcome is also null.
+
+\begin{table}[ht]\centering\small
+\caption{Confirmatory hypothesis tests (primary outcome Y1; Holm correction over H1, H4, H5).}\label{tab:hyp}
+\input{tables/hypotheses.tex}
+\end{table}
+
+\begin{table}[ht]\centering\small
+\caption{Test-period performance (Y1; 10-Ks filed from 2023, 928 firm-years, 67 events).}\label{tab:models}
+\input{tables/models.tex}
+\end{table}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.95\linewidth]{panel_roc_calibration_y1_adverse.png}
+\caption{Test-period ROC and calibration curves.}\label{fig:roc}
+\end{figure}
+
+\subsection{Case study: SVB Financial Group (retrospective)}
+SVB's FY2022 10-K was filed on 24 February 2023; the bank was closed on 10 March 2023 (8-K Item~1.03) and
+the holding company filed for Chapter~11 on 17 March 2023. Between FY2021 and FY2022, one SVB risk-factor
+unit was classified as a potential omission (text on reopening offices after the pandemic, whose closest
+later sentence reports that offices had reopened), and SVB's CSI ranked sixth of nine pilot banks
+(Table~\ref{tab:pilot}). SVB \emph{added} language on interest-rate increases, liquidity and enhanced
+prudential standards. Omission was not the visible mechanism in this case.
+
+\begin{table}[ht]\centering\small
+\caption{Pilot CSI (text + XBRL, equal weights) by bank and fiscal year.}\label{tab:pilot}
+\input{tables/pilot_csi.tex}
+\end{table}
+
+\section{Discussion}
+The null results are informative. In a regulated industry with highly standardised, legally scrutinised
+disclosure, idiosyncratic removals of XBRL concepts and risk-factor text appear to be dominated by
+reporting changes, consolidation of text and noise rather than by withheld bad news. This is consistent with
+disclosure theory in which silence is a noisy signal, and with the boilerplate incentives documented for
+risk factors. It contrasts with the predictive value of textual \emph{change} in broad samples
+\citep{cohen2020}, suggesting that the informative part of change may lie in what is added or reworded
+rather than in what disappears, at least for banks and for one-year-ahead accounting outcomes.
+
+Methodologically, the project illustrates how easily look-ahead bias enters disclosure studies: our first
+two implementations contained fiscal-period mis-mapping, overlapping outcome windows, peer statistics drawn
+from later filings and mis-specified outcomes, all found by independent review and corrected. Reporting all
+versions is, we argue, necessary when analyses are revised after results are seen.
+
+\section{Implications}
+\textbf{Theory.} Silence in mandatory bank disclosures did not behave as an informative signal of
+near-term distress. \textbf{Practice.} Omission flags can support analysts' review of filings, but should be
+presented with evidence and alternative explanations, not as risk scores. \textbf{Regulation.} Industry-wide
+removal waves (e.g.\ benchmark transitions, accounting standards) are readily detected and can help explain
+apparent omissions.
+
+\section{Ethical considerations}
+Only public regulatory data are used. Outputs never allege misconduct; every flagged item carries its
+evidence, a confidence value and alternative explanations. The annotation tool stores only pseudonymous
+human labels and rejects AI-generated labels.
+
+\section{Limitations}
+A hindsight-selected nine-bank pilot; current rather than historical SIC codes; a coarse outcome proxy and
+very few failures among SEC registrants; four validation events; no human validation of detection;
+a single general-purpose encoder; rule-based section extraction; incomplete literature coverage; and
+analyses revised after earlier results were seen (all versions preserved).
+
+\section{Future research}
+Human-validated detection metrics; calibration on the development split; natural-language-inference
+retention checks \citep{laban2022} and financial-domain encoders \citep{huang2023}; market-based outcomes;
+regulatory call-report data for bank subsidiaries; survival models for rare failures; and combining filing
+omissions with conference-call non-answers \citep{gow2021}.
+
+\section{Conclusion}
+SILENCE AI shows that disclosure omissions can be detected, explained and audited at scale with public
+data, but in US banks they did not predict next-year adverse outcomes beyond financial ratios.
+
+\section*{Acknowledgement}\label{sec:ai}
+The software, data processing, analyses and the first draft of this manuscript were produced by an AI coding
+assistant under the author's direction; the author defined the research question and the specification. Two
+rounds of independent AI-based review led to corrected analyses. No language model produced any label, score
+or result in the pipeline.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Reproducibility}
+Code, configuration, manifests and the experiment registry are in the project repository
+(\texttt{make reproduce}). Protocol changes after the freeze are listed as PROTOCOL-CHANGE-1 to 16.
+\begin{figure}[ht]\centering
+\includegraphics[width=0.85\linewidth]{pilot_csi_trajectories.png}
+\caption{Pilot CSI trajectories; SVB highlighted (retrospective).}
+\end{figure}
+\end{document}

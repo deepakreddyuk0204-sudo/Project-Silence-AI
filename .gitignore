@@ -1,0 +1,41 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Large / regenerable data (manifests and checksums ARE committed in data/metadata)
+data/raw/
+data/interim/
+data/processed/*.parquet
+!data/processed/README.md
+data/cache/
+models/cache/
+models/*.pt
+models/hf/
+logs/*.log
+logs/*.jsonl
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# LaTeX build
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.toc
+# release archives (built from git, not tracked)
+dist/

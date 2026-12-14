@@ -1,0 +1,12 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv venv --python 3.13 .venv && uv sync --extra dev --frozen
+      # Integration tests skip automatically when pipeline outputs are absent (data are not committed).
+      - run: .venv/bin/python -m pytest -q
+      - run: .venv/bin/ruff check src backend scripts tests --exit-zero

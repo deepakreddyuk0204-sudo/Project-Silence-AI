@@ -1,0 +1,22 @@
+# Execution profiles. Select with SILENCE_PROFILE=<name>.
+lightweight:
+  description: Fast local smoke run (2 companies, 3 fiscal years, CPU, small batches).
+  companies_limit: 2
+  fiscal_years: [2021, 2023]
+  device: cpu
+  batch_size: 16
+standard:
+  description: Pilot research run on a single Apple-silicon laptop (MPS if available).
+  companies_limit: null
+  fiscal_years: [2014, 2025]
+  device: auto
+  batch_size: 64
+expanded:
+  description: >-
+    Bank-panel research run. The XBRL numerical panel runs locally; full-text processing
+    of several hundred banks is designed for a larger machine or cloud instance and must not
+    be launched on paid infrastructure without the researcher's approval.
+  companies_limit: null
+  fiscal_years: [2014, 2025]
+  device: auto
+  batch_size: 128

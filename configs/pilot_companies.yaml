@@ -1,0 +1,15 @@
+# Pilot companies (brief Section 8). These are pilot candidates, NOT a representative sample.
+# expected_cik values are verified against SEC submissions data by scripts/verify_companies.py;
+# the verified result is written to data/metadata/company_registry.csv.
+companies:
+  - {name: "JPMorgan Chase & Co.", ticker: JPM, expected_cik: 19617}
+  - {name: "Bank of America Corporation", ticker: BAC, expected_cik: 70858}
+  - {name: "Citigroup Inc.", ticker: C, expected_cik: 831001}
+  - {name: "Wells Fargo & Company", ticker: WFC, expected_cik: 72971}
+  - {name: "The Goldman Sachs Group, Inc.", ticker: GS, expected_cik: 886982}
+  - {name: "Morgan Stanley", ticker: MS, expected_cik: 895421}
+  - {name: "U.S. Bancorp", ticker: USB, expected_cik: 36104}
+  - {name: "The PNC Financial Services Group, Inc.", ticker: PNC, expected_cik: 713676}
+  - {name: "SVB Financial Group", ticker: SIVB, expected_cik: 719739}
+  - {name: "First Republic Bank", ticker: FRC, expected_cik: null,
+     note: "Bank without holding company; registered under Exchange Act s.12(i) with the FDIC, so periodic reports are expected at the FDIC, not EDGAR. To be verified."}

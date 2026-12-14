@@ -1,0 +1,11 @@
+\begin{tabular}{llllll}
+\toprule
+Hyp. & Test & Estimate [95\% CI] & $p$ & Holm $p$ & Verdict \\
+\midrule
+H1 & Clustered logit, year FE & OR per SD 1.05 [0.86, 1.29] & 0.611 & 1.000 & not supported \\
+H4 & Test ROC-AUC difference (bootstrap) & $\Delta$AUC 0.0023 [-0.0079, 0.0122] & 0.703 & 1.000 & not supported \\
+H5 & Wald test persistent $-$ new & $\beta$ 0.162 vs 0.114 & 0.752 & 1.000 & not supported \\
+\midrule
+Y2 & H1 / H4 (secondary) & OR 1.17 / $\Delta$AUC 0.0017 & 0.274 / 0.185 & -- & not supported \\
+\bottomrule
+\end{tabular}

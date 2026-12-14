@@ -1,0 +1,32 @@
+# Technical Glossary
+- **10-K** — US annual report filed with the SEC. **10-K/A** — amendment. **Exhibit 13** — annual report
+  incorporated by reference into a 10-K.
+- **Accession number** — unique EDGAR identifier of a filing (e.g. 0000719739-23-000021).
+- **Abstention** — the detector declines to decide ("insufficient evidence").
+- **AUC (ROC-AUC)** — probability that a random positive is ranked above a random negative.
+- **BM25** — probabilistic retrieval score combining term frequency, rarity and length normalisation.
+- **Brier score** — mean squared error of predicted probabilities.
+- **CIK** — SEC Central Index Key identifying a registrant.
+- **Clustered standard errors** — standard errors allowing correlation within groups (banks).
+- **Contextually explained** — an omission also made by most similar peers in the prior 365 days.
+- **Corporate Silence Index (CSI)** — 0–100 weighted mean of training-period percentiles of omission
+  components, with coverage and abstention.
+- **Cosine similarity** — dot product of normalised vectors.
+- **ECDF** — empirical cumulative distribution function (percentile rank).
+- **Embedding** — dense vector representation of text.
+- **Extraction failure** — document could not be parsed reliably; never counted as an omission.
+- **FDIC BankFind API** — official FDIC data API (failures, institutions).
+- **Holm–Bonferroni** — step-down multiple-testing correction.
+- **Idiosyncratic drop** — discontinued XBRL concept not explained by a rename or a peer wave.
+- **Item 1A** — Risk Factors section of a 10-K.
+- **Jaccard similarity** — overlap of token sets.
+- **Label maturity** — a label is usable only after it has been observed (next 10-K or failure date).
+- **Leakage (look-ahead bias)** — using information not available at prediction time.
+- **McNemar test** — paired test of two classifiers' disagreements.
+- **MiniLM / Sentence-Transformer** — small transformer encoder trained for sentence similarity.
+- **Peer-common drop** — concept dropped by ≥ 50% of ≥ 3 peers' latest prior transitions.
+- **Possible rename** — value match without sufficient name similarity; still counted as a drop.
+- **Pre-registration / frozen protocol** — analysis plan fixed before outcomes are seen.
+- **Relocation** — retained information that moved out of the Risk Factors section.
+- **TF-IDF** — term frequency × inverse document frequency weighting.
+- **XBRL** — eXtensible Business Reporting Language; machine-readable tags for financial facts.

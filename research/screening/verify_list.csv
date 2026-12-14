@@ -1,0 +1,99 @@
+id,doi,title,arxiv,source,theme
+akerlof1970,10.2307/1879431,"The Market for ""Lemons"": Quality Uncertainty and the Market Mechanism",,targeted,theory
+spence1973,10.2307/1882010,Job Market Signaling,,targeted,theory
+jensen1976,10.1016/0304-405X(76)90026-X,"Theory of the firm: Managerial behavior, agency costs and ownership structure",,targeted,theory
+grossman1981,10.1086/466995,The Informational Role of Warranties and Private Disclosure about Product Quality,,targeted,theory
+milgrom1981,10.2307/3003562,Good News and Bad News: Representation Theorems and Applications,,targeted,theory
+verrecchia1983,10.1016/0165-4101(83)90011-3,Discretionary disclosure,,targeted,theory
+dye1985,,Disclosure of Nonproprietary Information,,targeted,theory
+jung1988,,Disclosure When the Market Is Unsure of Information Endowment of Managers,,targeted,theory
+verrecchia2001,10.1016/S0165-4101(01)00025-8,Essays on disclosure,,targeted,theory
+healy2001,10.1016/S0165-4101(01)00018-0,"Information asymmetry, corporate disclosure, and the capital markets: A review of the empirical disclosure literature",,search,theory
+beyer2010,10.1016/j.jacceco.2010.10.003,The financial reporting environment: Review of the recent literature,,targeted,theory
+leuz2016,10.1111/1475-679X.12115,The Economic Consequences of Financial Reporting and Disclosure Regulation: A Review and Suggestions for Future Research,,targeted,theory
+lambert2007,10.1111/j.1475-679X.2007.00238.x,"Accounting Information, Disclosure, and the Cost of Capital",,search,theory
+skinner1994,,Why Firms Voluntarily Disclose Bad News,,targeted,withholding
+kothari2009,10.1111/j.1475-679X.2008.00318.x,Do Managers Withhold Bad News?,,targeted,withholding
+graham2005,10.1016/j.jacceco.2005.01.002,The economic implications of corporate financial reporting,,targeted,withholding
+bloomfield2002,10.2308/acch.2002.16.3.233,"The ""Incomplete Revelation Hypothesis"" and Financial Reporting",,targeted,withholding
+chen2011,10.1016/j.jacceco.2010.10.006,Is silence golden? An empirical analysis of firms that stop giving quarterly earnings guidance,,targeted,withdrawal
+houston2010,10.1111/j.1911-3846.2010.01005.x,To Guide or Not to Guide? Causes and Consequences of Stopping Quarterly Earnings Guidance,,search,withdrawal
+balakrishnan2014,10.1111/jofi.12180,Shaping Liquidity: On the Causal Effects of Voluntary Disclosure,,search,withdrawal
+withholding2012,10.1080/09638180.2010.493669,Determinants of Quantitative Information Withholding in Annual Reports,,search,withholding
+guidancestop2023,10.1111/1911-3846.12895,Earnings guidance stoppage and the value of financial analysts' research,,search,withdrawal
+quietgiving2026,10.1016/j.iref.2026.105605,"When silence informs: Quiet giving, strategic non-disclosure, and stock price synchronicity",,search,withholding
+li2008,10.1016/j.jacceco.2008.02.003,"Annual report readability, current earnings, and earnings persistence",,search,textual
+li2010,,Textual analysis of corporate disclosures: A survey of the literature,,targeted,textual
+loughran2011,10.1111/j.1540-6261.2010.01625.x,"When Is a Liability Not a Liability? Textual Analysis, Dictionaries, and 10-Ks",,targeted,textual
+loughran2014,10.1111/jofi.12162,Measuring Readability in Financial Disclosures,,targeted,textual
+loughran2016,10.1111/1475-679X.12123,Textual Analysis in Accounting and Finance: A Survey,,targeted,textual
+brown2011,10.1111/j.1475-679x.2010.00396.x,Large-Sample Evidence on Firms' Year-over-Year MD&A Modifications,,search,text_change
+cohen2020,10.1111/jofi.12885,Lazy Prices,,targeted,text_change
+dyer2017,10.1016/j.jacceco.2017.07.002,The evolution of 10-K textual disclosure: Evidence from Latent Dirichlet Allocation,,search,text_change
+gentzkow2019,10.1257/jel.20181020,Text as Data,,targeted,textual
+hoberg2016,10.1086/688176,Text-Based Network Industries and Endogenous Product Differentiation,,search,peer
+lang2015,10.1016/j.jacceco.2015.09.002,Textual analysis and international financial reporting: Large sample evidence,,targeted,textual
+peterson2015,10.2308/accr-51048,The Earnings Quality and Information Processing Effects of Accounting Consistency,,targeted,text_change
+hoberg2017fraud,10.1016/j.jcorpfin.2016.12.007,Do fraudulent firms produce abnormal disclosure?,,targeted,peer
+bodnaruk2015,10.1017/S0022109015000411,Using 10-K Text to Gauge Financial Constraints,,targeted,textual
+lo2017,10.1016/j.jacceco.2016.09.002,Earnings management and annual report readability,,search,textual
+kogan2009,,Predicting Risk from Financial Reports with Regression,,targeted,fin_nlp
+bao2020fraud,10.1111/1475-679X.12292,Detecting Accounting Fraud in Publicly Traded U.S. Firms Using a Machine Learning Approach,,targeted,anomaly
+brown2020topic,10.1111/1475-679X.12294,What Are You Saying? Using topic to Detect Financial Misreporting,,targeted,anomaly
+bochkay2023,10.1111/1911-3846.12825,Textual Analysis in Accounting: What's Next?,,search,textual
+repetitive2019,10.1111/jbfa.12405,Repetitive disclosures in the MD&A,,search,text_change
+campbell2014,10.1007/s11142-013-9258-3,The information content of mandatory risk factor disclosures in corporate filings,,targeted,risk_factors
+kravet2013,10.1007/s11142-013-9228-9,Textual risk disclosures and investors' risk perceptions,,targeted,risk_factors
+hope2016,10.1007/s11142-016-9371-1,The benefits of specific risk-factor disclosures,,targeted,risk_factors
+bao2014,10.1287/mnsc.2014.1930,Simultaneously Discovering and Quantifying Risk Types from Textual Risk Disclosures,,targeted,risk_factors
+beatty2019,10.1111/1911-3846.12444,Are Risk Factor Disclosures Still Relevant? Evidence from Market Reactions to Risk Factor Disclosures Before and After the Financial Crisis,,targeted,risk_factors
+nelson2016,10.1111/jels.12115,Carrot or Stick? The Shift from Voluntary to Mandatory Disclosure of Risk Factors,,search,risk_factors
+heinle2017,10.1007/s11142-017-9414-2,A theory of risk disclosure,,targeted,risk_factors
+boilerplate2020,10.2308/tar-2018-0657,Are Lengthy and Boilerplate Risk Factor Disclosures Inadequate? An Examination of Judicial and Regulatory Assessments of Risk Factor Language,,search,risk_factors
+rfreview2021,10.1111/1911-3838.12278,Risk Factor Disclosures: A Review and Directions for Future Research,,search,risk_factors
+prominence2026,10.1111/1911-3846.70082,Voluntary Disclosure Through the Prominence of Risk Factors in the 10-K,,search,risk_factors
+cyberrf2022,10.1007/s10551-022-05107-z,Is Cybersecurity Risk Factor Disclosure Informative? Evidence from Disclosures Following a Data Breach,,search,risk_factors
+hanley2019,10.1093/rfs/hhz023,Dynamic Interpretation of Emerging Risks in the Financial Sector,,targeted,bank_disclosure
+gandhi2019,10.1080/15427560.2019.1553176,Using Annual Report Sentiment as a Proxy for Financial Distress in U.S. Banks,,targeted,bank_disclosure
+bankrisk2020,10.1002/ijfe.1849,Are bank risk disclosures informative? Evidence from debt markets,,search,bank_disclosure
+rmdisc2017,10.1111/1911-3838.12134,Are Risk Management Disclosures Informative or Tautological? Evidence from the U.S. Banking Sector,,search,bank_disclosure
+distressrf2026,10.1016/j.bar.2026.101836,Predicting financial distress using textual risk disclosures in annual reports: How and what risks are disclosed,,search,distress
+llmrisk2025,10.1007/s10796-025-10637-8,Uncovering Financial Distress with Textual Risk Disclosures in Annual Reports: Insights from Large Language Models,,search,distress
+altman1968,10.1111/j.1540-6261.1968.tb00843.x,"Financial Ratios, Discriminant Analysis and the Prediction of Corporate Bankruptcy",,targeted,distress
+ohlson1980,10.2307/2490395,Financial Ratios and the Probabilistic Prediction of Bankruptcy,,search,distress
+shumway2001,10.1086/209665,Forecasting Bankruptcy More Accurately: A Simple Hazard Model,,targeted,distress
+campbell2008,10.1111/j.1540-6261.2008.01416.x,In Search of Distress Risk,,targeted,distress
+meyer1970,,Prediction of Bank Failures,,targeted,distress
+tam1992,10.1287/mnsc.38.7.926,Managerial Applications of Neural Networks: The Case of Bank Failure Predictions,,search,distress
+cole2012,10.1007/s10693-011-0116-9,Déjà Vu All Over Again: The Causes of U.S. Commercial Bank Failures This Time Around,,targeted,distress
+mai2019,10.1016/j.ejor.2018.10.024,Deep learning models for bankruptcy prediction using textual disclosures,,search,distress
+bankfailreview2024,10.1016/j.seps.2024.101818,Bank failure prediction models: Review and outlook,,search,distress
+mayew2015,10.2308/accr-50983,MD&A Disclosure and the Firm's Ability to Continue as a Going Concern,,targeted,distress
+sentdistress2022,10.1007/s10479-022-04633-3,Improving financial distress prediction using textual sentiment of annual reports,,search,distress
+araci2019,10.48550/arxiv.1908.10063,FinBERT: Financial Sentiment Analysis with Pre-trained Language Models,1908.10063,search,fin_nlp
+huang2023,10.1111/1911-3846.12832,FinBERT: A Large Language Model for Extracting Information from Financial Text,,search,fin_nlp
+reimers2019,10.18653/v1/D19-1410,Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks,,search,semantic
+devlin2019,10.18653/v1/N19-1423,BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,,targeted,semantic
+vaswani2017,,Attention Is All You Need,1706.03762,targeted,semantic
+wang2020minilm,,MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers,2002.10957,targeted,semantic
+gao2021,10.18653/v1/2021.emnlp-main.552,SimCSE: Simple Contrastive Learning of Sentence Embeddings,,search,semantic
+robertson2009,10.1561/1500000019,The Probabilistic Relevance Framework: BM25 and Beyond,,targeted,semantic
+williams2018,10.18653/v1/N18-1101,A Broad-Coverage Challenge Corpus for Sentence Understanding through Inference,,targeted,omission_nlp
+he2021,,DeBERTa: Decoding-enhanced BERT with Disentangled Attention,2006.03654,targeted,omission_nlp
+laban2022,10.1162/tacl_a_00453,SummaC: Re-Visiting NLI-based Models for Inconsistency Detection in Summarization,,targeted,omission_nlp
+omissionlm2026,10.18653/2026.emnlp-main.656,Telling Incomplete Truths: Measuring Omission-Induced Misleadingness in Aligned Language Models,,search,omission_nlp
+lundberg2017,,A Unified Approach to Interpreting Model Predictions,1705.07874,targeted,explainability
+cohen1960,10.1177/001316446002000104,A Coefficient of Agreement for Nominal Scales,,targeted,methods
+delong1988,10.2307/2531595,Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach,,targeted,methods
+xbrlmismatch2026,,Detecting Semantic Mismatches in XBRL Tag Mapping for SEC 10-K Filings: A Text Comparison and Historical Analysis,,search,missing
+xbrlwave2012,10.2308/isys-10260,The Effect of First Wave Mandatory XBRL Reporting across the Financial Information Environment,,search,missing
+nongaap2016,10.6552/joar.2016.63.1,Causes and Consequences of Firms' Decision to Discontinue Non-GAAP Earnings Disclosure in Earnings Releases,,search,withdrawal
+svbbank2026,10.1016/j.jaccpubpol.2026.107432,Is my bank the same? heterogeneity in market reactions to the silicon valley bank and signature bank failures,,search,svb
+hanley2010,10.1093/rfs/hhq024,The Information Content of IPO Prospectuses,,targeted,textual
+hoberg2015,10.1093/rfs/hhu089,Redefining Financial Constraints: A Text-Based Analysis,,targeted,textual
+peermdna2020,10.2139/ssrn.3520290,How Do Firms Change Investments Based on MD&A Disclosures of Peer Firms?,,search,peer
+ertugrul2017,10.1017/s0022109017000187,"Annual Report Readability, Tone Ambiguity, and the Cost of Borrowing",,search,textual
+lyle2023,10.2308/tar-2021-0174,Changes in Risk Factor Disclosures and the Variance Risk Premium,,targeted_websearch,risk_factors
+gow2021,10.1111/1475-679x.12371,Non-Answers During Conference Calls,,targeted_websearch,silence
+huang2018xbrl,10.2308/isys-52162,Do Managers Use Extension Elements Strategically in the SEC's Tagged Data for Financial Statements? Evidence from the Restaurant Industry,,targeted,missing
+seebeck2025,10.1108/jaoc-10-2024-0351,Do managers use XBRL extension elements for impression management? Insights from XBRL tag name sentiment,,targeted,missing

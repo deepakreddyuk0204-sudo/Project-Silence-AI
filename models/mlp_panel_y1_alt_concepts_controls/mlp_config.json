@@ -1,0 +1,15 @@
+{
+ "hidden": [
+  16,
+  8
+ ],
+ "dropout": 0.2,
+ "lr": 0.001,
+ "weight_decay": 0.001,
+ "max_epochs": 400,
+ "patience": 30,
+ "batch_size": 256,
+ "seed": 20261212,
+ "n_in": 12,
+ "n_params": 353
+}

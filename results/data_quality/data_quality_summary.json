@@ -1,0 +1,240 @@
+{
+ "provenance_records": 2709,
+ "provenance_missing_fields": 0,
+ "pilot_documents": 138,
+ "checksum_mismatches": [],
+ "missing_local_files": 0,
+ "pilot_original_10k": 105,
+ "pilot_amendments_recorded_not_compared": 3,
+ "duplicate_original_filings_same_fy": 0,
+ "filings_by_company": {
+  "BANK OF AMERICA CORP /DE/": {
+   "count": 12,
+   "min": 2014,
+   "max": 2025
+  },
+  "CITIGROUP INC": {
+   "count": 12,
+   "min": 2014,
+   "max": 2025
+  },
+  "GOLDMAN SACHS GROUP INC": {
+   "count": 12,
+   "min": 2014,
+   "max": 2025
+  },
+  "JPMORGAN CHASE & CO": {
+   "count": 12,
+   "min": 2014,
+   "max": 2025
+  },
+  "MORGAN STANLEY": {
+   "count": 12,
+   "min": 2014,
+   "max": 2025
+  },
+  "PNC FINANCIAL SERVICES GROUP, INC.": {
+   "count": 12,
+   "min": 2014,
+   "max": 2025
+  },
+  "SVB FINANCIAL GROUP": {
+   "count": 9,
+   "min": 2014,
+   "max": 2022
+  },
+  "US BANCORP \\DE\\": {
+   "count": 12,
+   "min": 2014,
+   "max": 2025
+  },
+  "WELLS FARGO & COMPANY/MN": {
+   "count": 12,
+   "min": 2014,
+   "max": 2025
+  }
+ },
+ "risk_found": "105/105",
+ "risk_in_exhibit13": 24,
+ "risk_run_in_heading": 6,
+ "risk_chars": {
+  "count": 105.0,
+  "mean": 92383.0,
+  "std": 24065.0,
+  "min": 49859.0,
+  "25%": 72109.0,
+  "50%": 92628.0,
+  "75%": 111878.0,
+  "max": 142947.0
+ },
+ "risk_units_per_filing": {
+  "count": 105.0,
+  "mean": 139.5,
+  "std": 57.3,
+  "min": 55.0,
+  "25%": 99.0,
+  "50%": 125.0,
+  "75%": 158.0,
+  "max": 312.0
+ },
+ "end_markers": {
+  "Item 1B. Unresolved Staff Comments": 25,
+  "Controls and Procedures": 12,
+  "ITEM 1B - UNRESOLVED STAFF COMMENTS": 12,
+  "Item 1B. Unresolved Staff Comments.": 11,
+  "Managing Committee": 6,
+  "Executive Officers": 6,
+  "ITEM 1B. | UNRESOLVED STAFF COMMENTS": 6,
+  "Managing Global Risk Table of Contents": 6,
+  "HUMAN CAPITAL RESOURCES AND MANAGEMENT": 4,
+  "ITEM 1B. UNRESOLVED STAFF COMMENTS": 3,
+  "Management's Discussion and Analysis of ": 3,
+  "Cybersecurity": 3
+ },
+ "units_total": 14649,
+ "units_by_type": {
+  "paragraph": 12330,
+  "headline": 2319
+ },
+ "units_very_long_gt_4000_chars": 2,
+ "sentences_total": 428950,
+ "risk_sentences_total": 42523,
+ "sentences_truncated_at_2000_chars": 34,
+ "sample20_blocks": 97966,
+ "sample20_merged_page_splits": 1990,
+ "sample20_layout_table_rows_treated_as_text": 2146,
+ "panel_entities_screened": 1161,
+ "panel_entities_included": 674,
+ "panel_firm_years_all": 6284,
+ "panel_fiscal_year_range_all": [
+  2009,
+  2026
+ ],
+ "panel_eligible_2015_2024": 3837,
+ "panel_missing_rates": {
+  "assets": 0.0003,
+  "equity": 0.0003,
+  "deposits": 0.0,
+  "loans": 0.0219,
+  "net_income": 0.0003,
+  "dps": 0.2862
+ },
+ "panel_implausible": {
+  "equity_to_assets_outside_[-0.5,1]": 0,
+  "loans_to_deposits_gt_3": 0,
+  "abs_roa_gt_0.2": 0,
+  "asset_growth_gt_2": 1
+ },
+ "panel_y1_missing_rate": 0.1233,
+ "panel_firms_with_gaps_in_10k_history": 24,
+ "xbrl_drops": {
+  "total": 148014,
+  "renamed": 11300,
+  "peer_common": 17947,
+  "idiosyncratic": 118767
+ },
+ "top_peer_common_drops": [
+  [
+   "2013",
+   "AvailableForSaleSecuritiesGrossUnrealizedLosses1",
+   "281"
+  ],
+  [
+   "2013",
+   "AvailableforsaleSecuritiesContinuousUnrealizedLossPositionLessThan12MonthsAggregateLosses2",
+   "280"
+  ],
+  [
+   "2013",
+   "AvailableforsaleSecuritiesGrossUnrealizedGain",
+   "276"
+  ],
+  [
+   "2013",
+   "AvailableforsaleSecuritiesContinuousUnrealizedLossPositionAggregateLosses2",
+   "251"
+  ],
+  [
+   "2013",
+   "AvailableforsaleSecuritiesContinuousUnrealizedLossPosition12MonthsOrLongerAggregateLosses2",
+   "248"
+  ],
+  [
+   "2013",
+   "AvailableForSaleSecuritiesFairValueDisclosure",
+   "193"
+  ],
+  [
+   "2013",
+   "OtherComprehensiveIncomeLossReclassificationAdjustmentForSaleOfSecuritiesIncludedInNetIncomeBeforeTax",
+   "165"
+  ],
+  [
+   "2013",
+   "OtherComprehensiveIncomeLossReclassificationAdjustmentForSaleOfSecuritiesIncludedInNetIncomeNetOfTax",
+   "152"
+  ],
+  [
+   "2013",
+   "FinancingReceivableModificationsNumberOfContracts1",
+   "134"
+  ],
+  [
+   "2021",
+   "FinancingReceivableRecordedInvestmentCurrent",
+   "134"
+  ]
+ ],
+ "top_renames": [
+  [
+   "InterestPaid",
+   "InterestPaidNet",
+   "332"
+  ],
+  [
+   "InterestExpense",
+   "InterestExpenseOperating",
+   "303"
+  ],
+  [
+   "PaymentsToAcquireAvailableForSaleSecurities",
+   "PaymentsToAcquireAvailableForSaleSecuritiesDebt",
+   "294"
+  ],
+  [
+   "NetCashProvidedByUsedInFinancingActivitiesContinuingOperations",
+   "NetCashProvidedByUsedInFinancingActivities",
+   "271"
+  ],
+  [
+   "AvailableForSaleSecuritiesContinuousUnrealizedLossPositionLessThanTwelveMonthsFairValue",
+   "DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPositionLessThan12Months",
+   "271"
+  ],
+  [
+   "NetCashProvidedByUsedInInvestingActivitiesContinuingOperations",
+   "NetCashProvidedByUsedInInvestingActivities",
+   "262"
+  ],
+  [
+   "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+   "NetCashProvidedByUsedInOperatingActivities",
+   "252"
+  ],
+  [
+   "AvailableForSaleSecuritiesContinuousUnrealizedLossPositionTwelveMonthsOrLongerFairValue",
+   "DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPosition12MonthsOrLonger",
+   "247"
+  ],
+  [
+   "AvailableForSaleSecuritiesContinuousUnrealizedLossPositionFairValue",
+   "DebtSecuritiesAvailableForSaleUnrealizedLossPosition",
+   "245"
+  ],
+  [
+   "NetCashProvidedByUsedInFinancingActivities",
+   "NetCashProvidedByUsedInFinancingActivitiesContinuingOperations",
+   "228"
+  ]
+ ]
+}

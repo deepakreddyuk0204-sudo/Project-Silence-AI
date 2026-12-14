@@ -1,0 +1,10 @@
+# NOT EXECUTED (Docker unavailable). Local-only; the API has no authentication.
+services:
+  api:
+    build: { context: .., dockerfile: deployment/Dockerfile }
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - ../data:/app/data
+      - ../results:/app/results
+      - ../experiments:/app/experiments
+      - ../models:/app/models

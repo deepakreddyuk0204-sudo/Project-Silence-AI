@@ -1,0 +1,16 @@
+{
+ "run_utc": "2026-12-12T10:42:03+00:00",
+ "git_commit": "914c0a6-dirty",
+ "detection_config_sha256_12": "ff9701b3b2a4",
+ "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+ "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+ "input_sha256": {
+  "filings": "d72f861c8a741cc4",
+  "units": "8241dc3894f0a8d0",
+  "sentences": "09a5408d4bc20c25"
+ },
+ "outputs": [
+  "data/processed/unit_comparisons_pilot.parquet",
+  "data/processed/sentence_matches_pilot.parquet"
+ ]
+}

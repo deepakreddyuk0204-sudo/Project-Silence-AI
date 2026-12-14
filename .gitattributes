@@ -1,0 +1,10 @@
+# Working notes and personal study materials are kept out of release archives (make release)
+CLAUDE.md export-ignore
+SESSION_HANDOFF.md export-ignore
+TASKS.md export-ignore
+MASTER_PLAN.md export-ignore
+PROJECT_STATUS.md export-ignore
+BLOCKERS.md export-ignore
+RESEARCHER_READ_FIRST.md export-ignore
+learning/ export-ignore
+.gitattributes export-ignore

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SILENCE AI — Annotation tool</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="logo" aria-hidden="true">◐</span><div><div class="title">SILENCE AI</div><div class="subtitle">Human annotation tool (blind: detector predictions are hidden)</div></div></div>
+  <a href="/" style="color:#fff">← platform</a></header>
+  <main id="main" style="max-width:1100px">
+    <h1>Annotate disclosure changes</h1>
+    <p class="lead">Follow <code>docs/ANNOTATION_GUIDE.md</code>. Labels are stored as <b>human</b> annotations; do not enter AI-generated labels.</p>
+    <div class="controls">
+      <label>Annotator ID <input id="annot" size="8" placeholder="R1" maxlength="20"></label>
+      <label>Token <input id="tok" type="password" size="14" placeholder="SILENCE_ANNOTATION_TOKEN" autocomplete="off"></label>
+      <label>Split <select id="split"><option value="dev">dev (calibration)</option><option value="heldout">held-out (final)</option></select></label>
+      <button class="secondary" id="prev">◀ Prev</button><span id="pos" class="muted"></span><button class="secondary" id="next">Next ▶</button>
+    </div>
+    <div id="item"></div>
+  </main>
+  <script src="/static/annotate.js"></script>
+</body>
+</html>

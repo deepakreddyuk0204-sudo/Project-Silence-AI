@@ -1,0 +1,8 @@
+date,source,event,accession
+2023-02-24,SEC EDGAR,10-K for FY2022 filed (accession 0000719739-23-000021),0000719739-23-000021
+2023-03-08,SEC EDGAR,"8-K, Item 7.01 Regulation FD Disclosure (strategic update materials)",0001193125-23-064680
+2023-03-10,SEC EDGAR 8-K Item 1.03; FDIC BankFind failures API (FAILDATE 3/10/2023),Silicon Valley Bank closed by the California DFPI; FDIC appointed receiver; registrant no longer parent of the bank,0001193125-23-067777
+2023-03-17,"SEC EDGAR 8-K (filed 2023-03-22), Item 2.04",SVB Financial Group filed a voluntary Chapter 11 petition (S.D.N.Y.),0001193125-23-076760
+2023-05-02,SEC EDGAR,Form 25-NSE (delisting) filed,0001354457-23-000327
+2023-05-09,SEC EDGAR,NT 10-Q (notification of late filing) for Q1 2023,0001193125-23-139553
+2025-01-24,SEC EDGAR,Form 15-12G (termination of registration),0001193125-25-012292

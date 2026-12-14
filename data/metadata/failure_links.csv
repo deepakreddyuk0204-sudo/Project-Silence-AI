@@ -1,0 +1,4 @@
+cik,edgar_name,fdic_bank_name,fdic_cert,fail_date,fdic_holding_company,link_method,verified_by,note
+719739,SVB FINANCIAL GROUP,SILICON VALLEY BANK,24735,2023-03-10,SVB FINANCIAL GROUP,FDIC NAMEHCR exact name match,Claude (name + state + timeline check),Holding company filed Chapter 11 on 2023-03-17 after bank failure
+834285,REPUBLIC FIRST BANCORP INC,REPUBLIC BANK,27332,2024-04-26,REPUBLIC FIRST BCORP INC,FDIC NAMEHCR normalised name match,Claude (name + state PA check),Registrant stopped filing 10-Ks after FY2021 (silence of a different kind: delinquent filing)
+1496631,First NBC Bank Holding Co (later Golden Mountain Financial Corp),FIRST NBC BANK,58302,2017-04-28,FIRST NBC BANK HOLDING CO,FDIC NAMEHCR vs EDGAR former/frame name,Claude (name + state LA check),Frame entity name First NBC Bank Holding Co; EDGAR current name differs

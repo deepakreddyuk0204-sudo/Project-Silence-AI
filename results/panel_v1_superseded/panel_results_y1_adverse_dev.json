@@ -1,0 +1,113 @@
+{
+ "summary": {
+  "outcome": "y1_adverse",
+  "mode": "dev",
+  "n": {
+   "train": 1838,
+   "val": 664,
+   "test": 971
+  },
+  "n_firms": 553,
+  "positives": {
+   "train": 69,
+   "val": 9,
+   "test": "hidden (dev mode)"
+  }
+ },
+ "csi": {
+  "equal": {
+   "components": [
+    "xbrl_idiosyncratic_drop_rate",
+    "xbrl_persistent_drop_rate",
+    "xbrl_peer_deviation"
+   ],
+   "weights": {
+    "xbrl_idiosyncratic_drop_rate": 0.3333333333333333,
+    "xbrl_persistent_drop_rate": 0.3333333333333333,
+    "xbrl_peer_deviation": 0.3333333333333333
+   },
+   "weight_method": "equal",
+   "min_coverage": 0.5,
+   "train_quantiles": {
+    "xbrl_idiosyncratic_drop_rate": [
+     0.02235,
+     0.05341,
+     0.10898
+    ],
+    "xbrl_persistent_drop_rate": [
+     0.03131,
+     0.07222,
+     0.13502
+    ],
+    "xbrl_peer_deviation": [
+     0.0,
+     0.0,
+     0.05542
+    ]
+   }
+  },
+  "pca": {
+   "components": [
+    "xbrl_idiosyncratic_drop_rate",
+    "xbrl_persistent_drop_rate",
+    "xbrl_peer_deviation"
+   ],
+   "weights": {
+    "xbrl_idiosyncratic_drop_rate": 0.4351,
+    "xbrl_persistent_drop_rate": 0.1328,
+    "xbrl_peer_deviation": 0.4321
+   },
+   "weight_method": "pca",
+   "min_coverage": 0.5,
+   "train_quantiles": {
+    "xbrl_idiosyncratic_drop_rate": [
+     0.02235,
+     0.05341,
+     0.10898
+    ],
+    "xbrl_persistent_drop_rate": [
+     0.03131,
+     0.07222,
+     0.13502
+    ],
+    "xbrl_peer_deviation": [
+     0.0,
+     0.0,
+     0.05542
+    ]
+   }
+  },
+  "nonneg_logit": {
+   "components": [
+    "xbrl_idiosyncratic_drop_rate",
+    "xbrl_persistent_drop_rate",
+    "xbrl_peer_deviation"
+   ],
+   "weights": {
+    "xbrl_idiosyncratic_drop_rate": 0.1945,
+    "xbrl_persistent_drop_rate": 0.8055,
+    "xbrl_peer_deviation": 0.0
+   },
+   "weight_method": "nonneg_logit",
+   "min_coverage": 0.5,
+   "train_quantiles": {
+    "xbrl_idiosyncratic_drop_rate": [
+     0.02235,
+     0.05341,
+     0.10898
+    ],
+    "xbrl_persistent_drop_rate": [
+     0.03131,
+     0.07222,
+     0.13502
+    ],
+    "xbrl_peer_deviation": [
+     0.0,
+     0.0,
+     0.05542
+    ]
+   }
+  },
+  "abstained_share": 0.0
+ }
+}

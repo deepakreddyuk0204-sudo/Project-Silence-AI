@@ -1,0 +1,7 @@
+,omission_share,semantic_discontinuity,detail_reduction,persistence,peer_deviation,xbrl_idiosyncratic_drop_rate
+omission_share,1.0,0.354,0.301,0.055,0.911,-0.147
+semantic_discontinuity,0.354,1.0,0.313,-0.012,0.343,-0.094
+detail_reduction,0.301,0.313,1.0,0.006,0.274,0.004
+persistence,0.055,-0.012,0.006,1.0,0.031,-0.234
+peer_deviation,0.911,0.343,0.274,0.031,1.0,-0.156
+xbrl_idiosyncratic_drop_rate,-0.147,-0.094,0.004,-0.234,-0.156,1.0

@@ -1,0 +1,64 @@
+# SILENCE AI default configuration. Values here are overridden by the selected profile
+# (configs/profiles.yaml) and then by environment variables (see .env.example).
+project:
+  name: SILENCE AI
+  version: 0.1.0
+  random_seed: 20261212
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  annotations: data/annotations
+  metadata: data/metadata
+  results: results
+  experiments: experiments
+  models: models
+
+sec:
+  base_data: https://data.sec.gov
+  base_archives: https://www.sec.gov/Archives/edgar/data
+  max_rps: 4            # SEC fair-access maximum is 10 requests/second
+  timeout_s: 60
+  max_retries: 6
+  backoff_base_s: 2.0
+  annual_forms: ["10-K", "10-K405", "10-KT"]
+  amendment_forms: ["10-K/A", "10-K405/A", "10-KT/A"]
+  first_fiscal_year: 2014   # FY2014 10-K (filed early 2015) is the t-1 baseline for FY2015
+  exhibit_types_to_fetch: ["EX-13", "EX-13.1", "EX-13.2"]
+
+text:
+  min_paragraph_chars: 80     # shorter blocks are headings / table fragments
+  max_paragraph_chars: 6000
+  risk_section_min_chars: 5000  # shorter extracted Item 1A treated as extraction failure
+
+detection:
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  embedding_revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41   # pinned Hugging Face commit used for all results
+  nli_model: cross-encoder/nli-deberta-v3-xsmall
+  batch_size: 64
+  # thresholds are re-estimated on the training period; these are the frozen starting values
+  thresholds:
+    unchanged_lexical: 0.90     # token-set Jaccard of best match
+    retained_semantic: 0.80     # cosine of best semantic match => retained (rephrased if lexical low)
+    partial_semantic: 0.65      # [partial, retained) => reduced_detail / weak match
+    omission_semantic: 0.65     # below => candidate omission (subject to context checks)
+    abstain_band: 0.03          # |score - threshold| < band => insufficient_evidence
+    unit_retained_frac: 0.80    # share of a unit's sentences (char-weighted) retained => unit retained
+    unit_partial_frac: 0.30     # [partial, retained) => reduced_detail; below => omission candidate
+    relocated_frac: 0.50        # share of retained sentences matched outside new Risk Factors => relocated
+    # baseline retention thresholds (initial values; tuned only on the annotation dev split)
+    retained_jaccard: 0.50
+    retained_tfidf: 0.60
+    retained_bm25: 0.50
+    retained_keyword: 0.60      # share of a unit's top-5 keywords present in the later filing
+    # peer context
+    peer_similar_cos: 0.60      # peer unit counts as "same disclosure" if unit-embedding cosine >= this
+    peer_common_share: 0.50     # >= this share of similar peer units also dropped => peer-common
+    peer_min_similar: 2         # need at least this many similar peer units (distinct banks)
+
+splits:
+  # by fiscal year of the *current* filing t (the one being scored)
+  train: [2015, 2019]
+  validation: [2020, 2021]
+  test: [2022, 2025]

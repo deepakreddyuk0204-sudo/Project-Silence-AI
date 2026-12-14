@@ -1,0 +1,120 @@
+{
+ "summary": {
+  "outcome": "y1_adverse",
+  "mode": "dev",
+  "version": "v2",
+  "n": {
+   "train": 1759,
+   "val": 332,
+   "test": 949
+  },
+  "n_firms": 537,
+  "val_rows_purged_label_maturity": 324,
+  "first_test_filing_date": "2022-06-15",
+  "positives": {
+   "train": 68,
+   "val": 4,
+   "test": "hidden (dev mode)"
+  },
+  "csi_population_rows": 4153,
+  "csi_abstained_share": 0.0012039489525644113
+ },
+ "csi": {
+  "equal": {
+   "components": [
+    "xbrl_idiosyncratic_drop_rate",
+    "xbrl_persistent_drop_rate",
+    "xbrl_peer_deviation"
+   ],
+   "weights": {
+    "xbrl_idiosyncratic_drop_rate": 0.3333333333333333,
+    "xbrl_persistent_drop_rate": 0.3333333333333333,
+    "xbrl_peer_deviation": 0.3333333333333333
+   },
+   "weight_method": "equal",
+   "ties": "mid",
+   "min_coverage": 0.5,
+   "train_quantiles": {
+    "xbrl_idiosyncratic_drop_rate": [
+     0.025,
+     0.05797,
+     0.11842
+    ],
+    "xbrl_persistent_drop_rate": [
+     0.02121,
+     0.05285,
+     0.10752
+    ],
+    "xbrl_peer_deviation": [
+     0.0,
+     0.0,
+     0.05632
+    ]
+   }
+  },
+  "pca": {
+   "components": [
+    "xbrl_idiosyncratic_drop_rate",
+    "xbrl_persistent_drop_rate",
+    "xbrl_peer_deviation"
+   ],
+   "weights": {
+    "xbrl_idiosyncratic_drop_rate": 0.4197,
+    "xbrl_persistent_drop_rate": 0.1621,
+    "xbrl_peer_deviation": 0.4182
+   },
+   "weight_method": "pca",
+   "ties": "mid",
+   "min_coverage": 0.5,
+   "train_quantiles": {
+    "xbrl_idiosyncratic_drop_rate": [
+     0.025,
+     0.05797,
+     0.11842
+    ],
+    "xbrl_persistent_drop_rate": [
+     0.02121,
+     0.05285,
+     0.10752
+    ],
+    "xbrl_peer_deviation": [
+     0.0,
+     0.0,
+     0.05632
+    ]
+   }
+  },
+  "nonneg_logit": {
+   "components": [
+    "xbrl_idiosyncratic_drop_rate",
+    "xbrl_persistent_drop_rate",
+    "xbrl_peer_deviation"
+   ],
+   "weights": {
+    "xbrl_idiosyncratic_drop_rate": 0.4441,
+    "xbrl_persistent_drop_rate": 0.5559,
+    "xbrl_peer_deviation": 0.0
+   },
+   "weight_method": "nonneg_logit",
+   "ties": "mid",
+   "min_coverage": 0.5,
+   "train_quantiles": {
+    "xbrl_idiosyncratic_drop_rate": [
+     0.025,
+     0.05797,
+     0.11842
+    ],
+    "xbrl_persistent_drop_rate": [
+     0.02121,
+     0.05285,
+     0.10752
+    ],
+    "xbrl_peer_deviation": [
+     0.0,
+     0.0,
+     0.05632
+    ]
+   }
+  }
+ }
+}

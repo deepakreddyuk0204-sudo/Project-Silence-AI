@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below. This is an unpublished, non-peer-reviewed independent research prototype."
+title: "SILENCE AI: Semantic Intelligence for Latent Evidence and Non-disclosure in Corporate Environments"
+version: 1.0.0
+date-released: 2026-12-14
+type: software
+authors:
+  - family-names: "Reddy"
+    given-names: "Deepak"
+    affiliation: "Independent researcher"
+license: MIT
+keywords: [disclosure, omission detection, 10-K, risk factors, XBRL, NLP, banking, explainable AI]
+notes: "Software, analyses and document drafts were produced by an AI coding assistant under the author's direction; see docs/AI_ASSISTANCE_DISCLOSURE.md."
